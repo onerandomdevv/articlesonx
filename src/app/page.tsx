@@ -47,7 +47,7 @@ export default function Home() {
     } catch (error) {
       setStatus("error");
       setMessage(
-        error instanceof Error ? error.message : "Something went wrong."
+        error instanceof Error ? error.message : "Something went wrong.",
       );
     }
   };
@@ -59,106 +59,132 @@ export default function Home() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col px-[clamp(20px,4vw,56px)] pb-12 pt-10 max-[380px]:px-4">
-      <div className="mx-auto flex w-full max-w-[1100px] flex-1 flex-col gap-8">
-        <header className="flex flex-wrap items-center justify-between gap-4">
-          <div className="font-[var(--font-bebas)] text-[34px] tracking-[2px] max-[320px]:text-[24px]">
+    <div className="flex min-h-screen flex-col px-6 py-12 lg:px-12">
+      <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-12">
+        <header className="flex items-center justify-between border-b border-[rgba(0,0,0,0.05)] pb-6">
+          <div className="font-[var(--font-bebas)] text-[40px] tracking-[2px] text-[var(--ink)]">
             XPDF
           </div>
-          <div className="rounded-full bg-[rgba(14,15,20,0.08)] px-3.5 py-2 text-[12px] uppercase tracking-[0.08em] max-[320px]:px-2.5 max-[320px]:text-[11px]">
-            Public X links only
+          <div className="rounded-md border border-[rgba(0,0,0,0.1)] px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.1em] text-[var(--ink-soft)]">
+            Public X Links Only
           </div>
         </header>
 
-        <main className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-12">
-          <section className="flex flex-col gap-5 animate-float-in">
-            <p className="text-[13px] uppercase tracking-[0.28em] text-[var(--ink-soft)]">
-              Save posts offline
-            </p>
-            <h1 className="font-[var(--font-bebas)] text-[clamp(44px,7vw,86px)] leading-[0.94] tracking-[1px]">
-              Turn any public X post into a PDF.
-            </h1>
-            <p className="max-w-[520px] text-[16px] text-[var(--ink-soft)] sm:text-[18px]">
-              Paste an X post, thread, or article link and we&apos;ll render it
-              exactly as it looks on X, images and styling included. Perfect for
-              reading later or keeping a personal archive.
-            </p>
+        <main className="grid items-start gap-12 lg:grid-cols-12">
+          <section className="flex flex-col gap-8 lg:col-span-7">
+            <div className="flex flex-col gap-4">
+              <p className="text-[12px] font-bold uppercase tracking-[0.3em] text-[var(--accent)]">
+                Save & Archive
+              </p>
+              <h1 className="font-[var(--font-bebas)] text-[clamp(48px,5vw,72px)] leading-[1.1] tracking-[0.01em] text-[var(--ink)]">
+                Professional X Content Rendering.
+              </h1>
+              <p className="max-w-[540px] text-[17px] leading-relaxed text-[var(--ink-soft)]">
+                Convert X posts, threads, and articles into high-fidelity PDFs.
+                Optimized for readability, archiving, and offline access.
+              </p>
+            </div>
 
             <form
-              className="grid gap-4 rounded-[22px] border border-[rgba(15,16,22,0.1)] bg-[rgba(255,255,255,0.76)] p-5 shadow-[0_28px_70px_rgba(14,15,20,0.14)] backdrop-blur-[14px]"
+              className="grid gap-6 rounded-2xl border border-[rgba(0,0,0,0.06)] bg-white p-8 shadow-[0_4px_24px_rgba(0,0,0,0.04)]"
               onSubmit={handleSubmit}
             >
-              <label
-                htmlFor="x-url"
-                className="text-[12px] uppercase tracking-[0.22em] text-[var(--ink-soft)]"
-              >
-                X post, thread, or article URL
-              </label>
-              <input
-                id="x-url"
-                className="w-full rounded-[14px] border border-[rgba(14,15,20,0.18)] px-4 py-3 text-[14px] outline-none transition focus:border-[rgba(255,122,89,0.7)] focus:shadow-[0_0_0_4px_rgba(255,122,89,0.15)] sm:text-[15px]"
-                type="url"
-                placeholder="https://x.com/username/status/1234567890"
-                value={url}
-                onChange={(event) => setUrl(event.target.value)}
-              />
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+              <div className="grid gap-2">
+                <label
+                  htmlFor="x-url"
+                  className="text-[11px] font-bold uppercase tracking-[0.15em] text-[var(--ink-soft)] opacity-60"
+                >
+                  Post, Thread, or Article URL
+                </label>
+                <input
+                  id="x-url"
+                  className="w-full rounded-lg border border-[rgba(0,0,0,0.12)] bg-[#fcfcfc] px-4 py-3.5 text-[15px] outline-none transition-colors focus:border-[var(--accent)]"
+                  type="url"
+                  placeholder="https://x.com/username/status/1234567890"
+                  value={url}
+                  onChange={(event) => setUrl(event.target.value)}
+                />
+              </div>
+
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
                 <button
-                  className="min-h-[44px] flex-1 rounded-[16px] bg-[linear-gradient(120deg,var(--accent),var(--accent-strong))] px-5 py-3 text-[14px] font-semibold tracking-[0.02em] text-white shadow-[0_0_0_1px_rgba(255,122,89,0.25),0_18px_40px_rgba(255,122,89,0.24)] transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none sm:text-[15px]"
+                  className="flex h-[48px] flex-1 items-center justify-center rounded-lg bg-[var(--accent)] px-8 text-[15px] font-bold tracking-[0.02em] text-white shadow-sm transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
                   type="submit"
                   disabled={status === "loading"}
                 >
-                  {status === "loading" ? "Rendering PDF..." : "Generate PDF"}
+                  {status === "loading" ? "Processing..." : "Generate PDF"}
                 </button>
                 <button
-                  className="min-h-[44px] flex-1 rounded-[16px] border border-[rgba(14,15,20,0.2)] bg-white/70 px-5 py-3 text-[14px] font-semibold text-[var(--ink)] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.8)] sm:text-[15px]"
+                  className="flex h-[48px] flex-1 items-center justify-center rounded-lg border border-[rgba(0,0,0,0.15)] bg-white px-8 text-[15px] font-semibold text-[var(--ink)] transition-colors hover:bg-gray-50"
                   type="button"
                   onClick={handleClear}
                 >
                   Clear
                 </button>
               </div>
+
               {message ? (
                 <p
-                  className={`text-[14px] ${
-                    status === "error" ? "text-[#c43324]" : "text-[var(--ink-soft)]"
+                  className={`text-[14px] font-medium ${
+                    status === "error" ? "text-red-600" : "text-green-600"
                   }`}
                 >
                   {message}
                 </p>
               ) : null}
-              <div className="grid gap-2 text-[12px] text-[var(--ink-soft)] sm:text-[13px]">
-                <p>Example: https://x.com/elonmusk/status/1234567890</p>
-                <p>
-                  We only support publicly viewable X posts, threads, and
-                  articles.
-                </p>
+
+              <div className="grid gap-1.5 border-t border-[rgba(0,0,0,0.04)] pt-4 text-[13px] text-[var(--ink-soft)] opacity-70">
+                <p>Support for all publicly viewable content.</p>
               </div>
             </form>
           </section>
 
-          <aside className="grid gap-4">
-            <div className="grid gap-3 rounded-[20px] border border-[rgba(14,15,20,0.08)] bg-[rgba(255,255,255,0.92)] p-5 shadow-[0_20px_40px_rgba(14,15,20,0.08)] animate-float-in">
-              <p className="text-[18px] font-semibold">How it works</p>
-              <div className="grid gap-2 text-[14px] text-[var(--ink-soft)]">
-                <span>1. Paste a public X post, thread, or article link.</span>
-                <span>2. We render the content with images and styling.</span>
-                <span>3. Download a clean PDF to your phone.</span>
+          <aside className="grid gap-6 lg:col-span-5 lg:pt-2">
+            <div className="grid gap-4 rounded-xl border border-[rgba(0,0,0,0.04)] bg-[rgba(0,0,0,0.02)] p-6">
+              <h2 className="text-[16px] font-bold uppercase tracking-[0.05em]">
+                Workflow
+              </h2>
+              <div className="grid gap-3 text-[14px] leading-relaxed text-[var(--ink-soft)]">
+                <div className="flex gap-3">
+                  <span className="font-bold text-[var(--accent)]">01.</span>
+                  <span>Insert a valid X URL.</span>
+                </div>
+                <div className="flex gap-3">
+                  <span className="font-bold text-[var(--accent)]">02.</span>
+                  <span>Engine renders content with original styling.</span>
+                </div>
+                <div className="flex gap-3">
+                  <span className="font-bold text-[var(--accent)]">03.</span>
+                  <span>Automatic PDF download to your device.</span>
+                </div>
               </div>
             </div>
-            <div className="grid gap-3 rounded-[20px] border border-[rgba(14,15,20,0.08)] bg-[rgba(255,255,255,0.92)] p-5 shadow-[0_20px_40px_rgba(14,15,20,0.08)] animate-float-in">
-              <p className="text-[18px] font-semibold">What&apos;s included</p>
-              <div className="grid gap-2 text-[14px] text-[var(--ink-soft)]">
-                <span>Post text, images, and layout.</span>
-                <span>Threaded replies in-view (when public).</span>
-                <span>A4 PDF optimized for offline reading.</span>
-              </div>
+
+            <div className="grid gap-4 rounded-xl border border-[rgba(0,0,0,0.04)] bg-[rgba(0,0,0,0.02)] p-6">
+              <h2 className="text-[16px] font-bold uppercase tracking-[0.05em]">
+                Specifications
+              </h2>
+              <ul className="grid gap-2 text-[14px] text-[var(--ink-soft)]">
+                <li className="flex items-center gap-2">
+                  <div className="h-1 w-1 rounded-full bg-[var(--accent)]" />
+                  Preserves media and threaded replies.
+                </li>
+                <li className="flex items-center gap-2">
+                  <div className="h-1 w-1 rounded-full bg-[var(--accent)]" />
+                  Optimized A4 layout for digital filing.
+                </li>
+                <li className="flex items-center gap-2">
+                  <div className="h-1 w-1 rounded-full bg-[var(--accent)]" />
+                  High-fidelity output (No loss in image quality).
+                </li>
+              </ul>
             </div>
           </aside>
         </main>
 
-        <footer className="mt-auto text-[12px] text-[var(--ink-soft)]">
-          Built for personal use with public content only.
+        <footer className="mt-auto border-t border-[rgba(0,0,0,0.05)] pt-8 text-[12px] font-medium tracking-wide text-[var(--ink-soft)] opacity-50">
+          XPDF &copy; {new Date().getFullYear()} &bull; Professional Content
+          Utility.
         </footer>
       </div>
     </div>
